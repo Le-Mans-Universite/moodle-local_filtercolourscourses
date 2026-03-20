@@ -4,22 +4,22 @@
     <img src="img/headerFilter.png"  width="1200" alt="Header Filter">
 </p>
 
-This plugin allows filtering of course categories based on a user’s institution.  
-It is mainly designed for institutions using **Shibboleth** (or another auth method) to populate the `institution` field in Moodle user profiles.
+This plugin allows filtering of course categories based on the user's **domain** (extracted from the `eppn` attribute).  
+It works together with the companion plugin **`shibboleth_username_fix`**, which extracts the domain part after `@` from the Shibboleth `eppn` attribute and stores it in `$SESSION->user_domain`.
 
-- ✅ Hide or show course categories depending on custom course fields (e.g. `is_colours`)
+- ✅ Hide or show course categories depending on custom course fields (e.g. `colours`)
 - ✅ Filter categories dynamically on course listing pages
-- ✅ Configurable institution suffix via plugin settings
+- ✅ Configurable institution domain via plugin settings (dropdown with COLOURS alliance universities)
 - ✅ Includes PHPUnit tests
 
 ---
 
 ## Requirements
 
-- Moodle **4.0 or higher**
-- PHP **8.1+**
-- The user profile field `institution` must be populated (e.g. via Shibboleth)
-- To create a custom dropdown menu field (recommended) with Yes and No options, the short name as `is_colours` and the title "Colours" (The documentation section explains its implementation in more detail).
+- Moodle **4.5 or higher**
+- PHP **8.2+**
+- The companion plugin `shibboleth_username_fix` must be installed to populate `$SESSION->user_domain` from the `eppn` attribute
+- A custom dropdown menu field with the short name `colours` (or `is_colours` for backward compatibility) and values such as `Yes` / `No` (the documentation section explains its implementation in more detail)
 
 ---
 
@@ -29,9 +29,9 @@ It is mainly designed for institutions using **Shibboleth** (or another auth met
 2. Run the Moodle upgrade (`Site administration → Notifications`)
 3. Purge caches (`php admin/cli/purge_caches.php`)
 
-
 ## Theme integration
-- To enable client-side filtering (Dashboard selector, collapsible categories), the theme must load the plugin’s custom JS.
+
+- To enable client-side filtering (Dashboard selector, collapsible categories), the theme must load the plugin's custom JS.
 - If using Boost or a Boost-based child theme:
   - Extend the `core_renderer` and include the suggested function `standard_head_html()` (shown in the wiki).
 
@@ -44,7 +44,7 @@ Go to:
 
 There you can set:
 
-- **Institution suffix** used for filtering rules
+- **Institution suffix**: select the host university domain from a dropdown of COLOURS alliance members
 - Other display options (if available in future versions)
 
 ---
@@ -52,15 +52,15 @@ There you can set:
 ## Usage
 
 - Course categories are hidden or displayed depending on:
-  - The **user’s institution**
-  - The **custom field** `is_colours` in courses
+  - The **user's domain** (from the `eppn` attribute via `$SESSION->user_domain`)
+  - The **custom field** `colours` in courses
 
 ---
 
 ## Documentation
 
-Full documentation is available in the project wiki:  To be released
-<!-- 👉 [GitLab Wiki – Filter COLOURS Courses](https://git.univ-lemans.fr/dsi/colours/plugin-filter-courses/-/wikis/home) _Not available externally, it is intended to be made public when the plugin is fully tested_ -->
+Full documentation is available in the project wiki:  
+👉 [GitHub Wiki – Filter COLOURS Courses](../../wiki)
 
 ---
 
