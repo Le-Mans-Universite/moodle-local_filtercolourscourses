@@ -60,7 +60,7 @@ There you can set:
 ## Documentation
 
 Full documentation is available in the project wiki:  
-👉 [GitHub Wiki – Filter COLOURS Courses](../../wiki)
+👉 [GitHub Wiki – Filter COLOURS Courses](../../wiki/Docs)
 
 ---
 
