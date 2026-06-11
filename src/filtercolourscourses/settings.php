@@ -17,34 +17,7 @@ if ($hassiteconfig) {
     );
 
     if ($ADMIN->fulltree) {
-
-        $settings->add(new admin_setting_heading(
-        'local_filtercolourscourses/intro',
-        '',
-        get_string('introtext', 'local_filtercolourscourses')
-        ));
-
-
-        $options = [
-        'univ-lemans.fr' => 'LMU - Le Mans University',
-        'uclm.es' => 'UCLM - University of Castilla La Mancha',
-        'unife.it' => 'UNIFE - University of Ferrara',
-        'uni-paderborn.de' => 'UPB - Paderborn University',
-        'hkr.se' => 'HKR - Kristianstad University',
-        'ujd.edu.pl' => 'JDU - Jan Dlugosz University in Czestochowa',
-        'unios.hr' => 'UNIOS - University of Osijek',
-        'uklo.edu.mk' => 'UKLO - University St Kliment Ohridski Bitola',
-        'venta.lv' => 'VUAS - Ventspils University of Applied Sciences'
-        ];
-
-
-        $settings->add(new admin_setting_configselect(
-            'local_filtercolourscourses/institution_suffix',
-            get_string('institution_suffix', 'local_filtercolourscourses'),
-            get_string('institution_suffix_desc', 'local_filtercolourscourses'),
-            '',
-            $options
-        ));
+        $settings->add(new \local_filtercolourscourses\admin\setting_universities_table());
     }
 
     $ADMIN->add('localplugins', $settings);
