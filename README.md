@@ -9,7 +9,7 @@ It works together with the companion plugin **`shibboleth_username_fix`**, which
 
 - ✅ Hide or show course categories depending on custom course fields (e.g. `colours`)
 - ✅ Filter categories dynamically on course listing pages
-- ✅ Configurable institution domain via plugin settings (dropdown with COLOURS alliance universities)
+- ✅ Configurable institution domain via plugin settings
 - ✅ Includes PHPUnit tests
 
 ---
@@ -29,13 +29,13 @@ It works together with the companion plugin **`shibboleth_username_fix`**, which
 2. Run the Moodle upgrade (`Site administration → Notifications`)
 3. Purge caches (`php admin/cli/purge_caches.php`)
 
-## Theme integration
+## Theme Integration
 
-- To enable client-side filtering (Dashboard selector, collapsible categories), the theme must load the plugin's custom JS.
-- If using Boost or a Boost-based child theme:
-  - Extend the `core_renderer` and include the suggested function `standard_head_html()` (shown in the wiki).
+The plugin's functionality is now handled entirely **server-side** using PHP overrides, eliminating the need for client-side JavaScript or custom JS loading.
 
----
+For successful integration with Boost or Boost-based child themes, the theme must implement the necessary PHP extension by overriding the `core_course_renderer` class.
+
+> **⚠️ Important:** For detailed implementation steps, class paths, and method overrides, please refer to the dedicated [Documentation Section (5.3 PHP Course Renderer Override)]([../../wiki/Docs#53-php-course-renderer-override]).
 
 ## Configuration
 
@@ -44,7 +44,7 @@ Go to:
 
 There you can set:
 
-- **Institution suffix**: select the host university domain from a dropdown of COLOURS alliance members
+- **Institution suffix**: select the host university domain from a table list of COLOURS alliance members
 - Other display options (if available in future versions)
 
 ---

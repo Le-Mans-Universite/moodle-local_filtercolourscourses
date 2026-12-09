@@ -1,0 +1,67 @@
+{{!
+    Single table row for the COLOURS alliance universities widget.
+    Rendered dynamically by the AMD module for each entry in state.list.
+
+    Context:
+        domain       string  University domain
+        name         string  University display name
+        is_local     bool    True if this is the saved local institution
+        is_checked   bool    True if the radio should be pre-checked
+        radio_name   string  Shared name attribute for the radio group
+        str_islocal  string  Text shown instead of action menu for the local row
+        str_actions  string
+        str_edit     string
+        str_del      string
+}}
+<tr data-domain="{{domain}}">
+    <td><code>{{domain}}</code></td>
+    <td>{{name}}</td>
+    <td style="text-align:center">
+        <input type="radio"
+               name="{{radio_name}}"
+               value="{{domain}}"
+               {{#is_checked}}checked{{/is_checked}}>
+    </td>
+    <td>
+        {{#is_local}}
+        <span class="text-muted small">{{str_islocal}}</span>
+        {{/is_local}}
+        {{^is_local}}
+        <div class="action-menu moodle-actionmenu">
+            <div class="menubar d-flex">
+                <div class="action-menu-trigger">
+                    <div class="dropdown">
+                        <a href="#"
+                           class="btn btn-icon d-flex align-items-center justify-content-center no-caret dropdown-toggle icon-no-margin"
+                           data-toggle="dropdown"
+                           role="button"
+                           aria-haspopup="true"
+                           aria-expanded="false">
+                            <i class="icon fa fa-ellipsis-vertical fa-fw"
+                               title="{{str_actions}}"
+                               role="img"
+                               aria-label="{{str_actions}}"></i>
+                        </a>
+                        <div class="dropdown-menu menu dropdown-menu-right" role="menu">
+                            <a href="#"
+                               class="dropdown-item menu-action"
+                               data-action="edit"
+                               role="menuitem">
+                                <i class="icon fa fa-pen fa-fw" aria-hidden="true"></i>
+                                <span class="menu-action-text">{{str_edit}}</span>
+                            </a>
+                            <a href="#"
+                               class="dropdown-item menu-action"
+                               data-action="delete"
+                               role="menuitem">
+                                <i class="icon fa fa-trash fa-fw" aria-hidden="true"></i>
+                                <span class="menu-action-text">{{str_del}}</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{/is_local}}
+    </td>
+</tr>
