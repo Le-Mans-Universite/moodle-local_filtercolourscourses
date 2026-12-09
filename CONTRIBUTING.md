@@ -10,7 +10,7 @@ We welcome bug fixes, improvements, and new ideas.
 1. **Fork or clone the repository**
    - Work from your own copy of the project.
 
-2. **Create a new branch from `main`**
+2. **Create a new branch from `develop`**
    - Use a descriptive name, for example:
      ```
      git checkout -b fix-category-selector
