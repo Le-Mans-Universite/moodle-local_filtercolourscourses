@@ -1,0 +1,111 @@
+{{!
+    Main scaffold for the COLOURS alliance universities admin widget.
+    Initial rows are pre-rendered by PHP; AMD handles add/edit/delete mutations.
+
+    Context:
+        wid                  string  Unique widget prefix (e.g. "colours_univ")
+        inputname            string  Name attribute of the hidden form input
+        localpara            string  HTML snippet for the current local institution (pre-escaped)
+        maxdomain            int     Maximum domain length
+        maxname              int     Maximum name length
+        has_entries          bool    Whether the list has at least one entry
+        rows                 string  Pre-rendered <tr> rows HTML (triple-brace)
+        str_adduniv          string
+        str_domain           string
+        str_univname         string
+        str_localcol         string
+        help_domain          string  Pre-rendered help icon for Domain column
+        help_univname        string  Pre-rendered help icon for University name column
+        help_localcol        string  Pre-rendered help icon for Local institution column
+        str_actions          string
+        str_add              string
+        str_cancel           string
+        str_noentries        string
+        str_domain_placeholder string
+        str_name_placeholder   string
+}}
+<p>{{{localpara}}}</p>
+{{#local_is_empty}}
+<div class="alert alert-warning d-flex align-items-start gap-2 mt-2" role="alert">
+    <i class="fa fa-info-circle fa-fw mt-1" aria-hidden="true"></i>
+    <div>{{{str_local_inst_guidance}}}</div>
+</div>
+{{/local_is_empty}}
+
+<div class="local-filtercolourscourses-universities-widget" data-widget-id="{{wid}}">
+    <div data-region="unsaved-banner" class="alert alert-warning" role="alert" style="display:none">
+        <strong>{{str_unsaved_title}}</strong>
+        <p class="mb-1">{{str_unsaved_info}}</p>
+        <ul data-region="changelog-list" class="mb-0 ps-3 small"></ul>
+    </div>
+
+    <div class="mb-3 d-flex flex-wrap justify-content-end">
+        <button type="button" data-action="show-add-form" class="btn btn-primary">
+            <i class="fa fa-plus fa-fw" aria-hidden="true"></i> {{str_adduniv}}
+        </button>
+    </div>
+
+    <div data-region="add-form" class="p-3 mb-4 border rounded" style="display:none">
+        <div class="d-flex gap-3 flex-wrap">
+            <div class="flex-fill p-2">
+                <label for="local-filter-colours-courses-new-domain" class="d-inline-flex align-items-center gap-1">
+                    {{str_domain}}
+                    <span class="text-danger" aria-hidden="true"><i class="fa fa-exclamation-circle fa-fw"></i></span>
+                </label>
+                <input type="text"
+                    id="local-filter-colours-courses-new-domain"
+                    data-field="new-domain"
+                    class="form-control"
+                    maxlength="{{maxdomain}}"
+                    placeholder="{{str_domain_placeholder}}">
+                <div class="invalid-feedback" data-region="domain-error"></div>
+            </div>
+            <div class="flex-fill p-2">
+                <label for="local-filter-colours-courses-new-name" class="d-inline-flex align-items-center gap-1">
+                    {{str_univname}}
+                    <span class="text-danger" aria-hidden="true"><i class="fa fa-exclamation-circle fa-fw"></i></span>
+                </label>
+                <input type="text"
+                    id="local-filter-colours-courses-new-name"
+                    data-field="new-name"
+                    class="form-control"
+                    maxlength="{{maxname}}"
+                    placeholder="{{str_name_placeholder}}">
+                <div class="invalid-feedback" data-region="name-error"></div>
+            </div>
+        </div>
+        <div class="d-flex justify-content-end gap-2 mt-2">
+            <button type="button" data-action="add-entry" class="btn btn-primary mx-2">
+                {{str_add}}
+            </button>
+            <button type="button" data-action="cancel-add" class="btn btn-secondary">
+                {{str_cancel}}
+            </button>
+        </div>
+        <div class="d-flex justify-content-start gap-2 mt-2">
+            <div class="fdescription required">
+                <i class="icon fa fa-circle-exclamation text-danger fa-fw " title="Required field" role="img" aria-label="Required field"></i> 
+                Required
+            </div>
+        </div>
+    </div>
+
+    <table class="table table-sm generaltable">
+        <thead>
+            <tr>
+                <th>{{str_domain}}{{{help_domain}}}</th>
+                <th>{{str_univname}}{{{help_univname}}}</th>
+                <th style="text-align:center;white-space:nowrap">{{str_localcol}}{{{help_localcol}}}</th>
+                <th>{{str_actions}}</th>
+            </tr>
+        </thead>
+        <tbody data-region="tbody">
+            {{{rows}}}
+            <tr data-region="emptyrow"{{#has_entries}} style="display:none"{{/has_entries}}>
+                <td colspan="4" class="text-muted">{{str_noentries}}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <input type="hidden" name="{{inputname}}" data-region="hidden-input">
+</div>
