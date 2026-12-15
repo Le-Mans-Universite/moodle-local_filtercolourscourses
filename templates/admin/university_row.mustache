@@ -31,16 +31,18 @@
         <span class="text-muted small">{{str_islocal}}</span>
         {{/is_local}}
         {{^is_local}}
-        <div class="action-menu moodle-actionmenu">
+        <div class="action-menu moodle-actionmenu" data-enhance="moodle-core-actionmenu">
             <div class="menubar d-flex">
                 <div class="action-menu-trigger">
                     <div class="dropdown">
                         <a href="#"
                            class="btn btn-icon d-flex align-items-center justify-content-center no-caret dropdown-toggle icon-no-margin"
                            data-toggle="dropdown"
+                           data-bs-toggle="dropdown
                            role="button"
                            aria-haspopup="true"
-                           aria-expanded="false">
+                           aria-expanded="false"
+                           aria-controls="action-menu-2-menu">
                             <i class="icon fa fa-ellipsis-vertical fa-fw"
                                title="{{str_actions}}"
                                role="img"
