@@ -5,7 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## [4.0] — 2026-11-10
+## [4.0] — 2026-12-15
 
 ### Added
 - **User domain source** setting (automatic, companion plugin session value, identity attribute or e-mail domain) and **Identity attribute name** setting. The plugin no longer needs `shibboleth_username_fix`.
@@ -17,7 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Minimum Moodle version is now 4.5; `$plugin->supported = [405, 503]`.
 - Rows of the universities table are swapped in one step when the table is redrawn.
 - Code brought in line with the Moodle coding standards; no change in behaviour.
-- Documentation moved to `DOCUMENTATION.md` and extended with the new settings.
+- Documentation moved to the [Docs dedicated page](../../wiki/Docs) and extended with the new settings.
 
 ### Fixed
 - Applying the default universities list on installation no longer reports an error or overwrites the saved local institution.
