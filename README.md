@@ -33,11 +33,13 @@ The domain is resolved at login from the Shibboleth identity (`eppn`, the part a
 
 ## Theme integration
 
-The filtering is done entirely **server-side** by a PHP override, so no client-side JavaScript is needed.
+>**⚠️ Important:** To enable course and category visibility filtering, administrators must manually add the documented PHP renderer override to their active Moodle theme. The plugin does not modify Moodle core files or theme files automatically.
+
+Filtering is performed entirely **server-side** through a PHP renderer override; no client-side JavaScript is required.
 
 For Boost or Boost-based child themes, the theme must override the `core_course_renderer` class.
 
-> **⚠️ Important:** For the implementation steps, class paths and method overrides, see the documentation section [5.3 PHP Course Renderer Override](../../wiki/Docs#53-php-course-renderer-override).
+For the implementation steps, class paths and method overrides, **see the documentation section [5.3 PHP Course Renderer Override](../../wiki/Docs#53-php-course-renderer-override).**
 
 ---
 
